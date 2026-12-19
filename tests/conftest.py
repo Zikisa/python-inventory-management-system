@@ -1,18 +1,23 @@
 
-import pytest
+import os
 
+import pytest
+from dotenv import load_dotenv
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine, text
 from sqlalchemy.orm import sessionmaker
 
-from app.database import Base, get_db
-from app.api import app
 from app import models
+from app.api import app
+from app.database import Base, get_db
+
+load_dotenv()
 
 
-TEST_DATABASE_URL = (
-    "postgresql+psycopg://datajobs:StockFlowDev2026!@localhost:5433/stockflow_test_db"
-)
+TEST_DATABASE_URL = os.getenv("TEST_DATABASE_URL")
+
+if not TEST_DATABASE_URL:
+    raise ValueError("TEST_DATABASE_URL is not configured")
 
 test_engine = create_engine(TEST_DATABASE_URL)
 
